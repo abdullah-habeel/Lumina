@@ -84,9 +84,9 @@ Future<void> main() async {
   NotificationService().onNotificationTap.listen((payload) {
     NotificationService().handlePayload(payload);
   });
- if (kDebugMode) {
-    DaylightDebug.hour = 14; // try 6, 9, 12, 15, 17.5, 19. Remove for real time.
-  }
+//  if (kDebugMode) {
+//     DaylightDebug.hour = 14; // try 6, 9, 12, 15, 17.5, 19. Remove for real time.
+//   }
   runApp(const MyApp());
 }
 

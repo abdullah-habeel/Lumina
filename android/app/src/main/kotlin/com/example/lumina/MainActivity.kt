@@ -134,12 +134,13 @@ class MainActivity : FlutterActivity() {
                         try {
                             val model = getHybridModel()
                             val response = model.generateContent(prompt)
-                            val rawSource = response.inferenceSource.toString()
-                            val normalizedSource = if (rawSource.contains("ON_DEVICE", ignoreCase = true)) {
-                                "ON_DEVICE"
-                            } else {
-                                "IN_CLOUD"
-                            }
+                          val rawSource = response.inferenceSource.toString()
+android.util.Log.d("INFERENCE_SOURCE", "raw=$rawSource")
+val normalizedSource = if (rawSource == "ON_DEVICE") {
+    "ON_DEVICE"
+} else {
+    "IN_CLOUD"
+}
 
                             withContext(Dispatchers.Main) {
                                 result.success(

@@ -339,10 +339,10 @@ class JournalService {
           answer: entry.body ?? '',
         );
         final tags = result['tags'] as Map<String, dynamic>;
-        final inferenceSource = result['inferenceSource'] as String;
+        final inferenceSource = (result['inferenceSource'] as String).toLowerCase();
         final significanceScore = (tags['significanceScore'] as num?)?.toInt();
         final echoQuestion = result['echoQuestion'] as String?;
-        final echoInferenceSource = result['echoInferenceSource'] as String?;
+        final echoInferenceSource = (result['echoInferenceSource'] as String?)?.toLowerCase();
 
        await _entriesRef.doc(docId).update({
   'tags': tags,
@@ -364,7 +364,7 @@ final emotions = (tags['emotions'] as List<dynamic>?)
     .toList() ?? [];
 
 if (emotions.isNotEmpty) {
-  final sourceLabel = inferenceSource == 'ON_DEVICE' ? '📱 On-device' : '☁️ Cloud';
+  final sourceLabel = inferenceSource == 'on_device' ? '📱 On-device' : '☁️ Cloud';
   Get.showSnackbar(GetSnackBar(
     message: '✨ ${emotions.join(' · ')}  •  $sourceLabel',
     duration: const Duration(seconds: 3),

@@ -32,6 +32,7 @@ Future<void> startDownload() async {
       final result = await _channel.invokeMethod<Map<dynamic, dynamic>>(
         'prepareOnDeviceModel',
       );
+      debugPrint('AVAILABILITY: ${result}'); // add this
       return result?['status']?.toString() ?? 'UNKNOWN';
     } on PlatformException catch (e, stack) {
       debugPrint('HYBRID_AI: prepare failed — ${e.message}');

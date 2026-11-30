@@ -109,7 +109,7 @@ class EchoCard extends StatelessWidget {
     Obx(() {
       final source = controller.lastEchoInferenceSource.value;
       if (source == null) return const SizedBox.shrink();
-      final isOnDevice = source == 'ON_DEVICE';
+     final isOnDevice = source == 'on_device';
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
         decoration: BoxDecoration(

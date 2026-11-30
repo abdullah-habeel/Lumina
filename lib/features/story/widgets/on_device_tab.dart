@@ -40,7 +40,7 @@ class OnDeviceTab extends StatelessWidget {
       final topThemes = pattern['topThemes'] ?? 'none yet';
       final topPeople = pattern['topPeople'] ?? 'none yet';
        final highCount = pattern['highSignificanceCount'] ?? 0;
-            final isOnDevice = pattern['dominantInferenceSource'] == 'ON_DEVICE';
+            final isOnDevice = pattern['dominantInferenceSource'] == 'on_device';
              debugPrint('BADGE_DEBUG: source=${pattern['dominantInferenceSource']} isOnDevice=$isOnDevice');
       return SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
